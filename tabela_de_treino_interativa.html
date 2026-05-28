@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela de Treino Fullbody</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .glass-card { box-shadow: none; border: 1px solid #e2e8f0; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-2">Treino Fullbody 4 Dias</h1>
+                <p class="text-slate-500 max-w-2xl">Foco em emagrecimento, pernas e glúteos. Baseado na periodização ondulatória diária e progressão de carga.</p>
+            </div>
+            <button onclick="window.print()" class="no-print bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg font-medium transition-colors flex items-center gap-2 shadow-sm">
+                <i class="fas fa-print"></i> Imprimir Tabela
+            </button>
+        </header>
+
+        <!-- Container for Days -->
+        <div id="workout-container" class="space-y-8">
+            <!-- Content injected by JavaScript -->
+        </div>
+
+        <footer class="mt-12 text-center text-sm text-slate-400 pb-8">
+            <p>Lembre-se de realizar os alongamentos antes de iniciar o treino e beber 2 litros de água por dia - Te amo!</p>
+        </footer>
+    </div>
+
+    <script>
+        const workoutData = [
+            {
+                id: 1,
+                title: "Dia 1: Base Pesada + Glúteo Máximo",
+                subtitle: "Vetor Horizontal e Encurtamento",
+                theme: "indigo",
+                exercises: [
+                    { name: "Elevação Pélvica (Livre na Barra ou Máquina)", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 6-10 reps)</span>", rest: "2 a 3 min", search: "como fazer elevação pélvica com barra ou maquina" },
+                    { name: "Agachamento Búlgaro c/ Halteres", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 8-12 reps)</span>", rest: "90 a 120 seg", search: "como fazer agachamento búlgaro com halteres" },
+                    { name: "Supino Inclinado c/ Halteres", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 8-12 reps)</span>", rest: "90 seg", search: "como fazer supino inclinado com halteres" },
+                    { name: "Puxada Frontal ou Remada Sentada", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 8-12 reps)</span>", rest: "90 seg", search: "como fazer puxada frontal polia alta remada sentada" },
+                    { name: "Coice Glúteo em Polia Baixa", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 12-15 reps)</span>", rest: "60 seg", search: "como fazer coice gluteo polia baixa cabo" }
+                ]
+            },
+            {
+                id: 2,
+                title: "Dia 2: Foco Metabólico e Quadríceps",
+                subtitle: "Dano Controlado em Máquinas Guiadas",
+                theme: "emerald",
+                exercises: [
+                    { name: "Leg Press 45º ou Agachamento no Smith", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 10-15 reps)</span>", rest: "2 min", search: "como fazer leg press 45 ou agachamento smith" },
+                    { name: "Afundo Fixo c/ Halteres ou no Smith", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 10-12 reps)</span>", rest: "90 seg", search: "como fazer afundo com halteres ou smith" },
+                    { name: "Flexões de Braço (Solo ou Apoiada)", reps: "1x Aquec. (Joelhos/Leve)<br><span class='font-bold text-slate-800'>2x Valendo (Máx Reps/Falha)</span>", rest: "90 seg", search: "como fazer flexão de braço feminina adaptada" },
+                    { name: "Desenvolvimento de Ombros c/ Halteres", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 10-12 reps)</span>", rest: "90 seg", search: "como fazer desenvolvimento de ombros com halteres sentada" },
+                    { name: "Abdução de Quadril na Polia Baixa", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 10-15 reps)</span>", rest: "60 seg", search: "como fazer abdução de quadril na polia baixa em pé" }
+                ]
+            },
+            {
+                id: 3,
+                title: "Dia 3: Potência Axial Base e Isquiotibiais",
+                subtitle: "Tensão Vertical e Estiramento",
+                theme: "rose",
+                exercises: [
+                    { name: "Romanian Deadlift (RDL) ou Terra Convencional", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 6-8 reps)</span>", rest: "3 min", search: "como fazer stiff RDL romanian deadlift corretamente" },
+                    { name: "Agachamento Frontal ou Goblet Squat", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 8-12 reps)</span>", rest: "2 min", search: "como fazer agachamento goblet squat com halter" },
+                    { name: "Remada Serrote Unilateral c/ Halter", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 10-12 reps)</span>", rest: "90 seg", search: "como fazer remada serrote unilateral" },
+                    { name: "Mesa Flexora Deitada", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 15-20 reps)</span>", rest: "60 seg", search: "como fazer mesa flexora deitada pernas" },
+                    { name: "Elevação de Panturrilhas em Pé", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 15-20 reps)</span>", rest: "60 seg", search: "como fazer elevação de panturrilha em pé" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Dia 4: Sobrecarga Metabólica e Bombeamento",
+                subtitle: "Especialização Isolada (Metabolic Pump)",
+                theme: "amber",
+                exercises: [
+                    { name: "Step-Up com Halteres (Subida na Caixa)", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 10-12 reps)</span>", rest: "90 seg", search: "como fazer step up subida na caixa gluteos" },
+                    { name: "Cadeira Extensora", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 15-20 reps)</span>", rest: "60 seg", search: "como fazer cadeira extensora pernas" },
+                    { name: "Ponte Glútea de Solo ou Frog Pumps", reps: "1x Aquec. (Leve)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 20-30 reps)</span>", rest: "45 seg", search: "como fazer elevacao pelvica no solo ou frog pumps" },
+                    { name: "Cadeira Abdutora Sentada", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 20-30 reps)</span>", rest: "45 seg", search: "como fazer cadeira abdutora gluteos" },
+                    { name: "Rosca Direta + Tríceps Polia (Supersérie)", reps: "1x Aquec. (30-40%)<br><span class='font-bold text-slate-800'>2x Valendo (Carga Máx, 12-15 reps)</span>", rest: "90 seg", search: "como fazer rosca direta e triceps corda polia" }
+                ]
+            }
+        ];
+
+        const themeColors = {
+            indigo: { bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-200', icon: 'text-indigo-500' },
+            emerald: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200', icon: 'text-emerald-500' },
+            rose: { bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-200', icon: 'text-rose-500' },
+            amber: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', icon: 'text-amber-500' }
+        };
+
+        function renderWorkouts() {
+            const container = document.getElementById('workout-container');
+            
+            workoutData.forEach(day => {
+                const colors = themeColors[day.theme];
+                
+                let exercisesHTML = day.exercises.map((ex, index) => {
+                    const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.search)}`;
+                    return `
+                        <tr class="${index !== day.exercises.length - 1 ? 'border-b border-slate-100' : ''} hover:bg-slate-50 transition-colors">
+                            <td class="py-4 px-4">
+                                <div class="font-medium text-slate-800">${ex.name}</div>
+                            </td>
+                            <td class="py-4 px-4 text-slate-600">
+                                <i class="fas fa-redo-alt mr-2 ${colors.icon} opacity-70 text-sm"></i>${ex.reps}
+                            </td>
+                            <td class="py-4 px-4 text-slate-600">
+                                <i class="far fa-clock mr-2 ${colors.icon} opacity-70 text-sm"></i>${ex.rest}
+                            </td>
+                            <td class="py-4 px-4 text-right no-print">
+                                <a href="${searchUrl}" target="_blank" rel="noopener noreferrer" 
+                                   class="inline-flex items-center gap-1.5 text-sm font-medium text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-full transition-colors">
+                                    <i class="fab fa-youtube"></i> Ver Vídeo
+                                </a>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                const dayCard = `
+                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-200">
+                        <div class="${colors.bg} px-6 py-5 border-b ${colors.border}">
+                            <h2 class="text-xl font-bold ${colors.text}">${day.title}</h2>
+                            <p class="${colors.text} opacity-80 text-sm mt-1">${day.subtitle}</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-500 text-sm uppercase tracking-wider">
+                                        <th class="py-3 px-4 font-semibold w-2/5">Exercício</th>
+                                        <th class="py-3 px-4 font-semibold w-1/4">Séries x Repetições</th>
+                                        <th class="py-3 px-4 font-semibold w-1/4">Descanso</th>
+                                        <th class="py-3 px-4 font-semibold no-print text-right w-32">Tutorial</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${exercisesHTML}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += dayCard;
+            });
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', renderWorkouts);
+    </script>
+</body>
+</html>
